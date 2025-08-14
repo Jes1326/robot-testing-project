@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.2 on win32)" generated="2025-08-11T10:36:08.481086" rpa="false" schemaversion="5">
+<suite id="s1" name="Placingorder Xl" source="C:\Users\HP\PycharmProjects\DemoBlaze\Tests\placingorder_xl.robot">
+<test id="s1-t1" name="Login with ${user-name} and password ${pass-word} and add ${Phone} in cart" line="16">
+<status status="FAIL" start="2025-08-11T10:36:08.764546" elapsed="0.000900">Test cannot be empty.</status>
+</test>
+<doc>To validate that the Add to Cart functionality works correctly for various products,
+ensuring correct product selection, cart updates, and proper error handling or alerts where applicable.</doc>
+<status status="FAIL" start="2025-08-11T10:36:08.482741" elapsed="0.283895"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Placingorder Xl" id="s1" pass="0" fail="1" skip="0">Placingorder Xl</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-11T10:36:08.758166" level="ERROR">[ DataDriver ] Error in robot file:
+  File "C:\Users\HP\PycharmProjects\DemoBlaze\Tests\placingorder_xl.robot", line 0</msg>
+<msg time="2025-08-11T10:36:08.758498" level="ERROR">In source file:
+  File "../Resources/data.csv", line 0</msg>
+<msg time="2025-08-11T10:36:08.762306" level="ERROR">Calling method '_start_suite' of listener 'DataDriver' failed: ValueError: Unassigned requiered argument detected: ${user-name}.</msg>
+</errors>
+</robot>

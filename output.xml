@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.2 on win32)" generated="2025-08-14T10:30:19.906799" rpa="false" schemaversion="5">
+<suite id="s1" name="DemoBlaze" source="C:\Users\HP\PycharmProjects\DemoBlaze">
+<suite id="s1-s1" name="Tests" source="C:\Users\HP\PycharmProjects\DemoBlaze\Tests">
+<suite id="s1-s1-s1" name="Placingorder" source="C:\Users\HP\PycharmProjects\DemoBlaze\Tests\placingorder.robot">
+<test id="s1-s1-s1-t1" name="Placing Order" line="20">
+<kw name="Verify Home Page Loads" owner="common" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:21.050244" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2025-08-14T10:30:21.049819" elapsed="13.455765"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:34.506805" level="INFO">Opening url 'https://www.demoblaze.com/'</msg>
+<arg>https://www.demoblaze.com/</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-08-14T10:30:34.506426" elapsed="3.238601"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:21.047498" elapsed="16.698430"/>
+</kw>
+<kw name="Valid Loging In" owner="HomePage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:37.754287" level="INFO">Clicking element 'xpath://a[contains(text(),'Log in')]'.</msg>
+<arg>xpath://a[contains(text(),'Log in')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:37.752302" elapsed="0.413018"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>loginusername</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:38.165757" elapsed="0.293855"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:38.460262" level="INFO">Typing text 'Jes1326' into text field 'loginusername'.</msg>
+<arg>loginusername</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:38.459887" elapsed="0.350968"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:38.812086" level="INFO">Typing password into text field 'loginpassword'.</msg>
+<msg time="2025-08-14T10:30:39.267594" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>loginpassword</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:38.811419" elapsed="0.628120"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:39.440287" level="INFO">Clicking button 'xpath://button[normalize-space()='Log in']'.</msg>
+<arg>xpath://button[normalize-space()='Log in']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:39.439901" elapsed="0.232550"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>nameofuser</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:39.672930" elapsed="2.013149"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.688175" level="INFO">Verifying element 'nameofuser' contains exact text 'Welcome Jes1326'.</msg>
+<arg>nameofuser</arg>
+<arg>Welcome ${username}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.687057" elapsed="0.092776"/>
+</kw>
+<arg>${user-name}</arg>
+<arg>${pass-word}</arg>
+<status status="PASS" start="2025-08-14T10:30:37.748972" elapsed="4.031271"/>
+</kw>
+<kw name="Select product to shop" owner="ShopPage">
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.830283" level="INFO">@{PhoneList} = [ &lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2948")&gt; | &lt;selenium.web...</msg>
+<var>@{PhoneList}</var>
+<arg>xpath://h4[@class='card-title']</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.785101" elapsed="0.045416"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.867460" level="INFO">${text} = Samsung galaxy s6</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.832296" elapsed="0.035335"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:41.868991" level="INFO">${text} = Samsung galaxy s6</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.868248" elapsed="0.000865"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.870495" elapsed="0.000133"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.871058" elapsed="0.000123"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:41.869524" elapsed="0.001814"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:41.869414" elapsed="0.002106"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2948")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:41.831813" elapsed="0.039826"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.904048" level="INFO">${text} = Nokia lumia 1520</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.872756" elapsed="0.031461"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:41.905882" level="INFO">${text} = Nokia lumia 1520</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.904933" elapsed="0.001080"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.907346" elapsed="0.000131"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.907900" elapsed="0.000123"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:41.906417" elapsed="0.001765"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:41.906319" elapsed="0.002036"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2958")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:41.872358" elapsed="0.036105"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.941921" level="INFO">${text} = Nexus 6</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.909527" elapsed="0.032555"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:41.943903" level="INFO">${text} = Nexus 6</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.943136" elapsed="0.000891"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.945313" elapsed="0.000125"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.945849" elapsed="0.000118"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:41.944438" elapsed="0.001685"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:41.944302" elapsed="0.001987"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2968")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:41.909149" elapsed="0.037242"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:41.979909" level="INFO">${text} = Samsung galaxy s7</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.947408" elapsed="0.032665"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:41.981413" level="INFO">${text} = Samsung galaxy s7</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.980684" elapsed="0.000850"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.982759" elapsed="0.000131"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:41.983311" elapsed="0.000124"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:41.981887" elapsed="0.001702"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:41.981805" elapsed="0.001945"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2978")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:41.947027" elapsed="0.036830"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:42.016604" level="INFO">${text} = Iphone 6 32gb</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:41.985251" elapsed="0.031512"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:42.018121" level="INFO">${text} = Iphone 6 32gb</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.017370" elapsed="0.000870"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:42.019450" elapsed="0.000160"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:42.020027" elapsed="0.000118"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:42.018621" elapsed="0.001683"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:42.018518" elapsed="0.001948"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2988")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:41.984690" elapsed="0.035878"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:42.052467" level="INFO">${text} = Sony xperia z5</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.021568" elapsed="0.031058"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:42.053966" level="INFO">${text} = Sony xperia z5</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.053228" elapsed="0.000857"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:42.055308" elapsed="0.000131"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="NOT RUN" start="2025-08-14T10:30:42.055857" elapsed="0.000118"/>
+</kw>
+<status status="NOT RUN" start="2025-08-14T10:30:42.054437" elapsed="0.001697"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:42.054355" elapsed="0.001954"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.2998")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:42.021162" elapsed="0.035249"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:42.088097" level="INFO">${text} = HTC One M9</msg>
+<var>${text}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.057420" elapsed="0.030837"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2025-08-14T10:30:42.089574" level="INFO">${text} = HTC One M9</msg>
+<var>${text}</var>
+<arg>${text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.088859" elapsed="0.000832"/>
+</kw>
+<if>
+<branch type="IF" condition="'${text}' == '${phone}'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:42.091660" level="INFO">Clicking element 'xpath://a[normalize-space()='HTC One M9']'.</msg>
+<arg>xpath://a[normalize-space()='${phone}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:42.090893" elapsed="1.581733"/>
+</kw>
+<kw name="Exit For Loop" owner="BuiltIn">
+<msg time="2025-08-14T10:30:43.674646" level="INFO">Exiting for loop altogether.</msg>
+<doc>Stops executing the enclosing FOR loop.</doc>
+<status status="PASS" start="2025-08-14T10:30:43.673792" elapsed="0.001517"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:42.090038" elapsed="1.585747"/>
+</branch>
+<status status="PASS" start="2025-08-14T10:30:42.089960" elapsed="1.586231"/>
+</if>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="513c6c060b03d7007b0535de810e6f5f", element="f.08C2DE301E5353FB26224E8E49F6439F.d.92025D85C59219430F096341F2229F56.e.3008")&gt;</var>
+<status status="PASS" start="2025-08-14T10:30:42.057008" elapsed="1.619460"/>
+</iter>
+<var>${element}</var>
+<value>@{PhoneList}</value>
+<status status="PASS" start="2025-08-14T10:30:41.830878" elapsed="1.846074"/>
+</for>
+<arg>${Phone}</arg>
+<status status="PASS" start="2025-08-14T10:30:41.783083" elapsed="1.895421"/>
+</kw>
+<kw name="Add to cart" owner="CartPage">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath://a[normalize-space()='Add to cart']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:43.683371" elapsed="0.889963"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:44.574570" level="INFO">Clicking element 'xpath://a[normalize-space()='Add to cart']'.</msg>
+<arg>xpath://a[normalize-space()='Add to cart']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:44.573917" elapsed="0.258484"/>
+</kw>
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:44.834015" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2025-08-14T10:30:44.833336" elapsed="1.035545"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:43.681481" elapsed="2.187761"/>
+</kw>
+<kw name="Go to Cart" owner="HomePage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:45.872402" level="INFO">Clicking element 'cartur'.</msg>
+<arg>cartur</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:45.871720" elapsed="1.227396"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:45.870525" elapsed="1.229588"/>
+</kw>
+<kw name="Place Order" owner="CartPage">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath://td[normalize-space()='${phone}']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:47.105037" elapsed="1.346904"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:48.453624" level="INFO">Clicking element 'xpath://button[normalize-space()='Place Order']'.</msg>
+<arg>xpath://button[normalize-space()='Place Order']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:48.452535" elapsed="0.271184"/>
+</kw>
+<arg>${Phone}</arg>
+<status status="PASS" start="2025-08-14T10:30:47.102646" elapsed="1.621874"/>
+</kw>
+<kw name="Fill Details" owner="CartPage">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:48.728298" elapsed="0.357401"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:49.086881" level="INFO">Typing text 'Jeswanth' into text field 'name'.</msg>
+<arg>name</arg>
+<arg>Jeswanth</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:49.086175" elapsed="0.329600"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:49.416928" level="INFO">Typing text 'India' into text field 'country'.</msg>
+<arg>country</arg>
+<arg>India</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:49.416377" elapsed="0.422592"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:49.841764" level="INFO">Typing text 'Tirupati' into text field 'city'.</msg>
+<arg>city</arg>
+<arg>Tirupati</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:49.840587" elapsed="0.294328"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:50.135951" level="INFO">Typing text '12345678' into text field 'card'.</msg>
+<arg>card</arg>
+<arg>12345678</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:50.135300" elapsed="0.275671"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:50.411924" level="INFO">Typing text 'Aug' into text field 'month'.</msg>
+<arg>month</arg>
+<arg>Aug</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:50.411459" elapsed="0.328440"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:50.740898" level="INFO">Typing text '2025' into text field 'year'.</msg>
+<arg>year</arg>
+<arg>2025</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:50.740349" elapsed="0.304882"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:48.726774" elapsed="2.318695"/>
+</kw>
+<kw name="Purchase" owner="CartPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:51.047788" level="INFO">Clicking element 'xpath://button[normalize-space()='Purchase']'.</msg>
+<arg>xpath://button[normalize-space()='Purchase']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.047301" elapsed="0.246683"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:51.046514" elapsed="0.247722"/>
+</kw>
+<kw name="Verify Purchase Confirmation" owner="CartPage">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath://h2[normalize-space()='Thank you for your purchase!']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.296401" elapsed="0.055825"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:51.400700" level="INFO">${thank_you_msg} = Thank you for your purchase!</msg>
+<var>${thank_you_msg}</var>
+<arg>xpath://h2[normalize-space()='Thank you for your purchase!']</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.352745" elapsed="0.048111"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${thank_you_msg}</arg>
+<arg>Thank you for your purchase!</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.401323" elapsed="0.000791"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:51.477194" level="INFO">${price} = 700</msg>
+<var>${price}</var>
+<arg>totalp</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.402995" elapsed="0.074303"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.lead.text-muted</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.477701" elapsed="0.070348"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-14T10:30:51.591953" level="INFO">${confirmation_text} = Id: 3250270
+Amount: 700 USD
+Card Number: 12345678
+Name: Jeswanth
+Date: 14/7/2025</msg>
+<var>${confirmation_text}</var>
+<arg>css=.lead.text-muted</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.548398" elapsed="0.043669"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-14T10:30:51.593285" level="INFO">Id: 3250270
+Amount: 700 USD
+Card Number: 12345678
+Name: Jeswanth
+Date: 14/7/2025</msg>
+<arg>${confirmation_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.592529" elapsed="0.000971"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${confirmation_text}</arg>
+<arg>Amount: ${price} USD</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.594348" elapsed="0.001345"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${confirmation_text}</arg>
+<arg>Name: Jeswanth</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.597137" elapsed="0.002146"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:51.295330" elapsed="0.304568"/>
+</kw>
+<kw name="Close the Browser" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-14T10:30:51.604927" elapsed="2.535073"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:51.603875" elapsed="2.536516"/>
+</kw>
+<status status="PASS" start="2025-08-14T10:30:21.044542" elapsed="33.097007"/>
+</test>
+<doc>To validate that the Add to Cart functionality works correctly for various products,
+ensuring correct product selection, cart updates, and proper error handling or alerts where applicable.</doc>
+<status status="PASS" start="2025-08-14T10:30:20.012838" elapsed="34.132070"/>
+</suite>
+<status status="PASS" start="2025-08-14T10:30:20.009847" elapsed="34.140563"/>
+</suite>
+<status status="PASS" start="2025-08-14T10:30:19.910925" elapsed="34.243056"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="DemoBlaze" id="s1" pass="1" fail="0" skip="0">DemoBlaze</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">DemoBlaze.Tests</stat>
+<stat name="Placingorder" id="s1-s1-s1" pass="1" fail="0" skip="0">DemoBlaze.Tests.Placingorder</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-14T10:30:21.034879" level="ERROR">Error in file 'C:\Users\HP\PycharmProjects\DemoBlaze\Resources\Resources.robot' on line 2: Resource file '..\common.robot' does not exist.</msg>
+<msg time="2025-08-14T10:30:21.037244" level="ERROR">Error in file 'C:\Users\HP\PycharmProjects\DemoBlaze\Resources\Resources.robot' on line 3: Resource file '..\HomePage.robot' does not exist.</msg>
+<msg time="2025-08-14T10:30:21.039411" level="ERROR">Error in file 'C:\Users\HP\PycharmProjects\DemoBlaze\Resources\Resources.robot' on line 4: Resource file '..\ShopPage.robot' does not exist.</msg>
+<msg time="2025-08-14T10:30:21.041483" level="ERROR">Error in file 'C:\Users\HP\PycharmProjects\DemoBlaze\Resources\Resources.robot' on line 5: Resource file '..\CartPage.robot' does not exist.</msg>
+</errors>
+</robot>
